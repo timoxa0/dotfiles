@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+
+transient_prompt:
+  foreground: green
+  template: "# "
+
+blocks:
+    - type: prompt
+      alignment: left
+      newline: true
+      segments:
+        - template: '{{ if .Root }}<red>{{ else }}<yellow>{{ end }}{{ if .SSHSession }}{{ else }}{{ end }} {{ .UserName }}{{ if .SSHSession }} on {{ .HostName }}{{ end }}</>'
+          type: session
+          style: plain
+
+        - properties:
+            branch_icon: ""
+            cache_duration: none
+            commit_icon: "@"
+            fetch_status: true
+          template: " 󰘬 {{ .HEAD }}"
+          type: git
+          foreground: green
+          style: plain
+
+        - properties:
+            folder_separator_icon: /
+            style: full
+          template: "  {{ .Path }} "
+          foreground: blue
+          type: path
+          style: plain
+
+    - type: prompt
+      alignment: left
+      newline: true
+      segments:
+        - template: "# "
+          foreground: green
+          type: text
+          style: plain
+
+version: 3
